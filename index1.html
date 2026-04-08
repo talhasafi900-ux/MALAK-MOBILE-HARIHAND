@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Malak Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+ 
+<link rel="stylesheet" href="styles.css"></head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-top">
+      <div class="logo">
+        <a href="index.html" style="text-decoration:none;display:flex;align-items:center;">
+          <span class="malak-text">MALAK</span>
+          <div class="logo-sep"></div>
+          <span class="mobile-text">MOBILE</span>
+        </a>
+      </div>
+      <div class="search-container">
+        <div class="search-category">
+          <select class="search-select"><option>All</option><option>Displays</option><option>Batteries</option><option>Charging</option><option>Cameras</option></select>
+        </div>
+        <input type="text" placeholder="What are you looking for?" class="search-input">
+        <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+      <div class="nav-icons">
+        <a href="#" class="icon-link" id="cart-icon" onclick="openCartDrawer(event)"><i class="fa-solid fa-cart-shopping"></i></a>
+        <a href="#" class="icon-link"><i class="fa-regular fa-user"></i></a>
+      </div>
+    </div>
+    <div class="navbar-items">
+      <div class="nav-categories">
+        <button class="categories-btn">
+          <i class="fa-solid fa-bars"></i><span>All Categories</span>
+          <i class="fa-solid fa-chevron-down ms-auto"></i>
+        </button>
+        <div class="categories-dropdown">
+          <a href="products.html" class="dropdown-item"><i class="fa-solid fa-mobile-screen"></i> Displays & Screens</a>
+          <a href="products.html" class="dropdown-item"><i class="fa-solid fa-battery-full"></i> Batteries</a>
+          <a href="products.html" class="dropdown-item"><i class="fa-solid fa-plug"></i> Charging Ports</a>
+          <a href="products.html" class="dropdown-item"><i class="fa-solid fa-camera"></i> Cameras</a>
+          <a href="products.html" class="dropdown-item"><i class="fa-solid fa-microchip"></i> Motherboards</a>
+          <a href="products.html" class="dropdown-item"><i class="fa-solid fa-volume-high"></i> Audio & Speakers</a>
+          <a href="products.html" class="dropdown-item"><i class="fa-solid fa-link"></i> Flex Cables</a>
+          <a href="products.html" class="dropdown-item"><i class="fa-solid fa-tools"></i> Repair Tools</a>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-item active">Home</a>
+        <a href="products.html" class="nav-item">Shop All</a>
+        <a href="products.html" class="nav-item">New Arrivals</a>
+        <a href="products.html" class="nav-item">Best Sellers</a>
+        <a href="#" class="nav-item">Today's Deals</a>
+        <a href="#" class="nav-item">Customer Service</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="glow-blob glow-blob-1"></div>
+  <div class="glow-blob glow-blob-2"></div>
+
+  <div class="products-layout">
+
+    <!-- ══════════════ SIDEBAR ══════════════ -->
+    <aside class="products-sidebar">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>All Products</span>
+      </div>
+
+      <div class="filter-section mt-4">
+        <h4>Category</h4>
+        <ul class="filter-list">
+          <li><label class="filter-label"><input type="checkbox"><span>Screens / LCD (45)</span></label></li>
+          <li><label class="filter-label"><input type="checkbox"><span>Batteries (32)</span></label></li>
+          <li><label class="filter-label"><input type="checkbox"><span>Chargers (18)</span></label></li>
+          <li><label class="filter-label"><input type="checkbox"><span>Cameras (24)</span></label></li>
+          <li><label class="filter-label"><input type="checkbox"><span>Housing / Back Glass (15)</span></label></li>
+        </ul>
+      </div>
+
+      <div class="filter-section">
+        <h4>Brand</h4>
+        <ul class="filter-list">
+          <li><label class="filter-label"><input type="checkbox"><span>Apple (62)</span></label></li>
+          <li><label class="filter-label"><input type="checkbox"><span>Samsung (48)</span></label></li>
+          <li><label class="filter-label"><input type="checkbox"><span>Xiaomi (21)</span></label></li>
+          <li><label class="filter-label"><input type="checkbox"><span>Huawei (14)</span></label></li>
+        </ul>
+      </div>
+
+      <div class="filter-section">
+        <h4>Price Range</h4>
+        <div class="price-range">
+          <div class="price-inputs">
+            <input type="number" class="price-input" placeholder="Min (PKR)" id="price-min">
+            <span style="color:rgba(255,255,255,0.3)">–</span>
+            <input type="number" class="price-input" placeholder="Max (PKR)" id="price-max">
+          </div>
+          <button class="btn-primary" onclick="applyPriceFilter()" style="width:100%;padding:10px;justify-content:center;margin-top:4px;border-radius:8px;">
+            <i class="fa-solid fa-filter"></i> Apply Filter
+          </button>
+        </div>
+      </div>
+
+      <!-- NEW: Rating Filter -->
+      <div class="filter-section">
+        <h4>Customer Rating</h4>
+        <div class="rating-filter">
+          <label class="rating-row"><input type="checkbox" style="appearance:none;width:14px;height:14px;border:1px solid rgba(255,255,255,0.2);border-radius:3px;background:rgba(0,0,0,0.2);cursor:pointer;position:relative;margin-right:8px;transition:all .2s;"><span class="r-stars">★★★★★</span><span class="r-count">5 stars (44)</span></label>
+          <label class="rating-row"><input type="checkbox" style="appearance:none;width:14px;height:14px;border:1px solid rgba(255,255,255,0.2);border-radius:3px;background:rgba(0,0,0,0.2);cursor:pointer;position:relative;margin-right:8px;transition:all .2s;"><span class="r-stars">★★★★☆</span><span class="r-count">4+ stars (58)</span></label>
+          <label class="rating-row"><input type="checkbox" style="appearance:none;width:14px;height:14px;border:1px solid rgba(255,255,255,0.2);border-radius:3px;background:rgba(0,0,0,0.2);cursor:pointer;position:relative;margin-right:8px;transition:all .2s;"><span class="r-stars">★★★☆☆</span><span class="r-count">3+ stars (18)</span></label>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <h4>Availability</h4>
+        <ul class="filter-list">
+          <li><label class="filter-label"><input type="checkbox" checked><span>In Stock (120)</span></label></li>
+          <li><label class="filter-label"><input type="checkbox"><span>Out of Stock (14)</span></label></li>
+        </ul>
+      </div>
+
+      <!-- NEW: Recently Viewed -->
+      <div class="recently-viewed">
+        <div class="rv-title">Recently Viewed</div>
+        <div class="rv-list" id="rv-list">
+          <div class="rv-item">
+            <div class="rv-img"><i class="fa-solid fa-mobile-screen"></i></div>
+            <div><div class="rv-name">iPhone 15 Pro OLED</div><div class="rv-price">PKR 45,000</div></div>
+          </div>
+          <div class="rv-item">
+            <div class="rv-img"><i class="fa-solid fa-battery-full"></i></div>
+            <div><div class="rv-name">Samsung S23 Battery</div><div class="rv-price">PKR 8,500</div></div>
+          </div>
+          <div class="rv-item">
+            <div class="rv-img"><i class="fa-solid fa-plug"></i></div>
+            <div><div class="rv-name">65W GaN Charger</div><div class="rv-price">PKR 6,500</div></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══════════════ MAIN CONTENT ══════════════ -->
+    <main class="products-content">
+
+      <!-- TOP BAR -->
+      <div class="products-top-bar">
+        <h1 class="page-title">All Products</h1>
+        <div class="top-bar-controls">
+          <div class="view-toggles">
+            <button class="view-btn active" id="grid-view-btn" title="Grid View" onclick="setGridView()"><i class="fa-solid fa-border-all"></i></button>
+            <button class="view-btn" id="list-view-btn" title="List View" onclick="setListView()"><i class="fa-solid fa-list"></i></button>
+          </div>
+          <div class="sort-by">
+            <span>Sort By:</span>
+            <select class="sort-select">
+              <option>Featured</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Newest Arrivals</option>
+              <option>Best Selling</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVE FILTERS -->
+      <div class="active-filters">
+        <div class="filter-tag">In Stock <i class="fa-solid fa-xmark"></i></div>
+        <div class="filter-tag">Apple <i class="fa-solid fa-xmark"></i></div>
+        <button class="clear-filters-btn">Clear All</button>
+        <span class="results-count">Showing 134 results</span>
+      </div>
+
+      <!-- NEW: PROMO BANNER -->
+      <div class="featured-banner">
+        <div>
+          <div class="fb-label"><i class="fa-solid fa-bolt"></i> &nbsp;Flash Sale — Ends in 02:47:18</div>
+          <div class="fb-title">Premium OLED Displays</div>
+          <div class="fb-sub">OEM-grade replacements for iPhone 13, 14 & 15 series</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;flex-shrink:0;">
+          <div class="fb-badge">
+            <span>UP TO</span>
+            25% OFF
+          </div>
+          <a href="products.html" style="background:var(--blue-bright);color:white;border:none;border-radius:12px;padding:14px 26px;font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;transition:all .2s;white-space:nowrap;">Shop Now <i class="fa-solid fa-arrow-right" style="margin-left:6px;font-size:11px;"></i></a>
+        </div>
+      </div>
+
+      <!-- NEW: COMPARE BAR -->
+      <div class="compare-bar hidden" id="compare-bar">
+        <div class="compare-bar-label"><i class="fa-solid fa-code-compare" style="color:var(--blue-bright);margin-right:8px;"></i> Compare</div>
+        <div class="compare-items" id="compare-items"></div>
+        <button class="compare-btn" id="compare-now-btn" onclick="openCompare()">Compare Now</button>
+        <button style="background:transparent;border:none;color:var(--text-muted);cursor:pointer;font-size:18px;padding:0 8px;" onclick="clearCompare()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- PRODUCTS GRID -->
+      <div class="products-grid" id="products-grid">
+
+        <!-- Card 1 -->
+        <div class="product-card" onclick="window.location.href='product-detail.html'" data-name="iPhone 15 Pro OLED Screen" data-price="45000" data-cat="LCD / Display" data-id="1">
+          <div class="discount-ribbon">-18%</div>
+          <div class="card-image placeholder">
+            <img src="ipone 15 disply.png" alt="iPhone 15 Pro OLED Screen" onerror="this.parentElement.classList.add('placeholder');this.style.display='none';">
+            <i class="fa-solid fa-mobile-screen placeholder-icon"></i>
+            <span class="img-badge">OLED</span>
+            <button class="wishlist-btn" onclick="toggleWish(this,event)"><i class="fa-regular fa-heart"></i></button>
+            <label class="compare-check" onclick="toggleCompare(this,event,'iPhone 15 Pro OLED Screen')">
+              <input type="checkbox"><span>Compare</span>
+            </label>
+          </div>
+          <div class="card-body">
+            <span class="card-category">LCD / Display</span>
+            <p class="card-name">iPhone 15 Pro OLED Screen</p>
+            <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-count">(128)</span></div>
+            <div class="stock-row"><div class="stock-dot low"></div><span class="stock-text">Only 4 left</span></div>
+            <div class="card-divider"></div>
+            <div class="card-footer">
+              <div class="price-block">
+                <div class="price-label">Price</div>
+                <div class="card-price"><span class="currency">PKR</span>45,000<span class="original">55,000</span></div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button class="add-btn" onclick="addToCart('iPhone 15 Pro OLED Screen',45000,event)"><i class="fa-solid fa-cart-plus"></i></button>
+                <button onclick="openQuickView(1,event)" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--text-muted);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .2s;" title="Quick View"><i class="fa-solid fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="product-card" onclick="window.location.href='product-detail.html'" data-name="Samsung S23 Ultra Battery" data-price="8500" data-cat="Battery" data-id="2">
+          <div class="card-image">
+            <img src="battery.jpeg" alt="Samsung S23 Ultra Battery" onerror="this.parentElement.classList.add('placeholder');this.style.display='none';">
+            <span class="img-badge badge-yellow">LIFE+</span>
+            <button class="wishlist-btn" onclick="toggleWish(this,event)"><i class="fa-regular fa-heart"></i></button>
+            <label class="compare-check" onclick="toggleCompare(this,event,'Samsung S23 Ultra Battery')">
+              <input type="checkbox"><span>Compare</span>
+            </label>
+          </div>
+          <div class="card-body">
+            <span class="card-category">Battery</span>
+            <p class="card-name">Samsung S23 Ultra Battery</p>
+            <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-count">(87)</span></div>
+            <div class="stock-row"><div class="stock-dot"></div><span class="stock-text">In stock</span></div>
+            <div class="card-divider"></div>
+            <div class="card-footer">
+              <div class="price-block">
+                <div class="price-label">Price</div>
+                <div class="card-price"><span class="currency">PKR</span>8,500</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button class="add-btn" onclick="addToCart('Samsung S23 Ultra Battery',8500,event)"><i class="fa-solid fa-cart-plus"></i></button>
+                <button onclick="openQuickView(2,event)" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--text-muted);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .2s;" title="Quick View"><i class="fa-solid fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="product-card" onclick="window.location.href='product-detail.html'" data-name="65W GaN Fast Charger" data-price="6500" data-cat="Charger" data-id="3">
+          <div class="card-image">
+            <img src="Gemini_Generated_Image_fqxtalfqxtalfqxt.png" alt="65W GaN Fast Charger" onerror="this.parentElement.classList.add('placeholder');this.style.display='none';">
+            <span class="img-badge badge-green">FAST</span>
+            <button class="wishlist-btn" onclick="toggleWish(this,event)"><i class="fa-regular fa-heart"></i></button>
+            <label class="compare-check" onclick="toggleCompare(this,event,'65W GaN Fast Charger')">
+              <input type="checkbox"><span>Compare</span>
+            </label>
+          </div>
+          <div class="card-body">
+            <span class="card-category">Charger</span>
+            <p class="card-name">65W GaN Fast Charger</p>
+            <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-count">(214)</span></div>
+            <div class="stock-row"><div class="stock-dot"></div><span class="stock-text">In stock</span></div>
+            <div class="card-divider"></div>
+            <div class="card-footer">
+              <div class="price-block">
+                <div class="price-label">Price</div>
+                <div class="card-price"><span class="currency">PKR</span>6,500</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button class="add-btn" onclick="addToCart('65W GaN Fast Charger',6500,event)"><i class="fa-solid fa-cart-plus"></i></button>
+                <button onclick="openQuickView(3,event)" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--text-muted);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .2s;" title="Quick View"><i class="fa-solid fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="product-card" onclick="window.location.href='product-detail.html'" data-name="iPhone 14 Back Glass Panel" data-price="3200" data-cat="Back Cover" data-id="4">
+          <div class="card-image placeholder">
+            <img src="LCD.png" alt="iPhone 14 Back Glass" onerror="this.parentElement.classList.add('placeholder');this.style.display='none';">
+            <i class="fa-solid fa-layer-group placeholder-icon"></i>
+            <span class="img-badge">OEM</span>
+            <button class="wishlist-btn" onclick="toggleWish(this,event)"><i class="fa-regular fa-heart"></i></button>
+            <label class="compare-check" onclick="toggleCompare(this,event,'iPhone 14 Back Glass Panel')">
+              <input type="checkbox"><span>Compare</span>
+            </label>
+          </div>
+          <div class="card-body">
+            <span class="card-category">Back Cover</span>
+            <p class="card-name">iPhone 14 Back Glass Panel</p>
+            <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-count">(53)</span></div>
+            <div class="stock-row"><div class="stock-dot"></div><span class="stock-text">In stock</span></div>
+            <div class="card-divider"></div>
+            <div class="card-footer">
+              <div class="price-block">
+                <div class="price-label">Price</div>
+                <div class="card-price"><span class="currency">PKR</span>3,200</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button class="add-btn" onclick="addToCart('iPhone 14 Back Glass Panel',3200,event)"><i class="fa-solid fa-cart-plus"></i></button>
+                <button onclick="openQuickView(4,event)" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--text-muted);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .2s;" title="Quick View"><i class="fa-solid fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="product-card" onclick="window.location.href='product-detail.html'" data-name="Samsung Galaxy S22 Screen" data-price="18500" data-cat="LCD / Display" data-id="5">
+          <div class="card-image placeholder">
+            <img src="Samsung Galaxy S22 replacement screen.png" alt="Samsung Galaxy S22 AMOLED Screen" onerror="this.parentElement.classList.add('placeholder');this.style.display='none';">
+            <i class="fa-solid fa-tablet-screen-button placeholder-icon"></i>
+            <span class="img-badge">AMOLED</span>
+            <button class="wishlist-btn" onclick="toggleWish(this,event)"><i class="fa-regular fa-heart"></i></button>
+            <label class="compare-check" onclick="toggleCompare(this,event,'Samsung Galaxy S22 Screen')">
+              <input type="checkbox"><span>Compare</span>
+            </label>
+          </div>
+          <div class="card-body">
+            <span class="card-category">LCD / Display</span>
+            <p class="card-name">Samsung Galaxy S22 Screen</p>
+            <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-count">(176)</span></div>
+            <div class="stock-row"><div class="stock-dot low"></div><span class="stock-text">Only 6 left</span></div>
+            <div class="card-divider"></div>
+            <div class="card-footer">
+              <div class="price-block">
+                <div class="price-label">Price</div>
+                <div class="card-price"><span class="currency">PKR</span>18,500</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button class="add-btn" onclick="addToCart('Samsung Galaxy S22 Screen',18500,event)"><i class="fa-solid fa-cart-plus"></i></button>
+                <button onclick="openQuickView(5,event)" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--text-muted);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .2s;" title="Quick View"><i class="fa-solid fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="product-card" onclick="window.location.href='product-detail.html'" data-name="15W Wireless Charging Pad" data-price="4200" data-cat="Charger" data-id="6">
+          <div class="card-image placeholder">
+            <img src="Wireless charging pad with USB-C connection.png" alt="15W Wireless Charging Pad" onerror="this.parentElement.classList.add('placeholder');this.style.display='none';">
+            <i class="fa-solid fa-bolt placeholder-icon"></i>
+            <span class="img-badge badge-green">15W</span>
+            <button class="wishlist-btn" onclick="toggleWish(this,event)"><i class="fa-regular fa-heart"></i></button>
+            <label class="compare-check" onclick="toggleCompare(this,event,'15W Wireless Charging Pad')">
+              <input type="checkbox"><span>Compare</span>
+            </label>
+          </div>
+          <div class="card-body">
+            <span class="card-category">Charger</span>
+            <p class="card-name">15W Wireless Charging Pad</p>
+            <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-count">(99)</span></div>
+            <div class="stock-row"><div class="stock-dot"></div><span class="stock-text">In stock</span></div>
+            <div class="card-divider"></div>
+            <div class="card-footer">
+              <div class="price-block">
+                <div class="price-label">Price</div>
+                <div class="card-price"><span class="currency">PKR</span>4,200</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button class="add-btn" onclick="addToCart('15W Wireless Charging Pad',4200,event)"><i class="fa-solid fa-cart-plus"></i></button>
+                <button onclick="openQuickView(6,event)" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--text-muted);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .2s;" title="Quick View"><i class="fa-solid fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /products-grid -->
+
+      <!-- PAGINATION -->
+      <div class="pagination">
+        <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <span style="display:flex;align-items:flex-end;padding-bottom:10px;color:rgba(255,255,255,0.3);">...</span>
+        <button class="page-btn">12</button>
+        <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ══════════════ QUICK VIEW MODAL ══════════════ -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-box" id="modal-box">
+      <button class="modal-close" onclick="closeQuickView()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-grid" id="modal-content">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ TOAST CONTAINER ══════════════ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ══════════════ NEWSLETTER ══════════════ -->
+  <section class="newsletter-section">
+    <div class="newsletter-box">
+      <div class="nl-content">
+        <h2 class="nl-title">Stay in the Loop</h2>
+        <p class="nl-desc">Subscribe to our newsletter to get the latest updates on new mobile parts, exclusive flash sales, and repair tips.</p>
+      </div>
+      <form class="nl-form" onsubmit="event.preventDefault(); showToast('Subscribed!','You are now on our mailing list.'); this.reset();">
+        <input type="email" class="nl-input" placeholder="Enter your email address" required>
+        <button type="submit" class="nl-btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══════════════ CART DRAWER ══════════════ -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCartDrawer()"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="cart-close" onclick="closeCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items-container">
+      <div class="cart-empty" id="cart-empty-msg">
+        <i class="fa-solid fa-cart-arrow-down"></i>
+        <span>Your cart is empty.</span>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <div class="cart-subtotal-val"><span style="font-size:16px;color:rgba(255,255,255,0.5);margin-right:6px;">PKR</span><span id="cart-total-price">0</span></div>
+      </div>
+      <button class="checkout-btn" onclick="showToast('Checkout','Proceeding to secure checkout...'); closeCartDrawer();">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col brand-col">
+        <div class="logo"><span class="malak-text" style="font-size:24px;">MALAK</span> <span class="mobile-text" style="font-size:24px;font-weight:400;">MOBILE</span></div>
+        <p>Empowering repairs with premium mobile parts and accessories. We deliver quality you can trust for every device, every time.</p>
+        <div class="social-links">
+          <a href="https://facebook.com/malakmobile" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com/malakmobile" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="https://instagram.com/malakmobile" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com/malakmobile" class="social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Quick Navigation</h3>
+        <ul class="footer-links">
+          <li><a href="#">Shop All Products</a></li>
+          <li><a href="#">Latest Arrivals</a></li>
+          <li><a href="#">Trending Parts</a></li>
+          <li><a href="#">Admin Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Customer Support</h3>
+        <ul class="footer-links">
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Warranty Information</a></li>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-heading">Get In Touch</h3>
+        <div class="contact-item"><div class="contact-icon"><i class="far fa-envelope"></i></div><div class="contact-text"><h4>Email Us</h4><a href="mailto:support@malakmobile.com">support@malakmobile.com</a></div></div>
+        <div class="contact-item"><div class="contact-icon"><i class="fas fa-phone-alt"></i></div><div class="contact-text"><h4>Call Us</h4><p>0333-9955507</p></div></div>
+        <div class="contact-item"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div class="contact-text"><h4>Visit Us</h4><p>9RP3+MH6, Harichand, Pakistan</p></div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="copyright">&copy; 2026 Malak Mobile. Engineered for Excellence.</div>
+      <div class="payment-methods">
+        <i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-paypal"></i><i class="fab fa-google-pay"></i>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── DATA ── */
+    const products = {
+      1:{name:'iPhone 15 Pro OLED Screen',cat:'LCD / Display',price:45000,originalPrice:55000,badge:'OLED',desc:'Premium OLED replacement for iPhone 15 Pro. True-tone support, 2556×1179 resolution at 460 ppi. OEM-grade quality with full lamination, anti-reflective coating, and accurate colour reproduction.',stars:'★★★★★',reviews:128,tags:['Apple','OLED','iPhone 15','Genuine OEM'],img:'ipone 15 disply.png',stock:'Only 4 left',stockClass:'low'},
+      2:{name:'Samsung S23 Ultra Battery',cat:'Battery',price:8500,badge:'LIFE+',desc:'High-capacity 5000mAh replacement battery for Samsung Galaxy S23 Ultra. Zero-cycle cells, 500+ charge cycles, includes replacement tools.',stars:'★★★★☆',reviews:87,tags:['Samsung','Battery','S23 Ultra'],img:'battery.jpeg',stock:'In stock',stockClass:''},
+      3:{name:'65W GaN Fast Charger',cat:'Charger',price:6500,badge:'FAST',badgeClass:'badge-green',desc:'65W GaN USB-C charger with PD 3.0 and PPS support. Compatible with all USB-C devices. Built-in overcharge, overvoltage, and temperature protection.',stars:'★★★★★',reviews:214,tags:['Charger','USB-C','GaN','65W'],img:'Gemini_Generated_Image_fqxtalfqxtalfqxt.png',stock:'In stock',stockClass:''},
+      4:{name:'iPhone 14 Back Glass Panel',cat:'Back Cover',price:3200,badge:'OEM',desc:'OEM-spec replacement back glass for iPhone 14. Pre-installed adhesive for easy fitting. Available in all original colour variants.',stars:'★★★★☆',reviews:53,tags:['Apple','iPhone 14','Back Glass','OEM'],img:'LCD.png',stock:'In stock',stockClass:''},
+      5:{name:'Samsung Galaxy S22 Screen',cat:'LCD / Display',price:18500,badge:'AMOLED',desc:'AMOLED screen assembly for Samsung Galaxy S22. FHD+ 2340×1080 resolution, 120Hz refresh rate, full digitizer included.',stars:'★★★★★',reviews:176,tags:['Samsung','S22','AMOLED','Display'],img:'Samsung Galaxy S22 replacement screen.png',stock:'Only 6 left',stockClass:'low'},
+      6:{name:'15W Wireless Charging Pad',cat:'Charger',price:4200,badge:'15W',badgeClass:'badge-green',desc:'Slim 15W Qi wireless charging pad with USB-C input. Universal compatibility, LED indicator, anti-slip base. Supports all Qi-enabled devices.',stars:'★★★★☆',reviews:99,tags:['Wireless','Charger','Qi','Universal'],img:'Wireless charging pad with USB-C connection.png',stock:'In stock',stockClass:''}
+    };
+
+    let cartCount = 0;
+    let cartItems = [];
+    let compareList = [];
+
+    /* ── CART COUNT BADGE ── */
+    function updateCartBadge(){
+      let badge = document.getElementById('cart-badge');
+      if(!badge){
+        const icon = document.querySelector('#cart-icon');
+        badge = document.createElement('span');
+        badge.id = 'cart-badge';
+        badge.style.cssText='position:absolute;top:-6px;right:-6px;background:#ef4444;color:white;font-size:9px;font-weight:800;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;';
+        icon.style.position='relative';
+        icon.appendChild(badge);
+      }
+      badge.textContent = cartCount;
+      badge.style.display = cartCount > 0 ? 'flex' : 'none';
+      
+      if(typeof renderCartDrawer === 'function') renderCartDrawer();
+    }
+
+    function openCartDrawer(e){
+      if(e) e.preventDefault();
+      document.getElementById('cart-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCartDrawer(){
+      document.getElementById('cart-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function removeCartItem(index){
+      cartCount -= cartItems[index].qty;
+      cartItems.splice(index, 1);
+      updateCartBadge();
+    }
+
+    function renderCartDrawer(){
+      const container = document.getElementById('cart-items-container');
+      const totalEl = document.getElementById('cart-total-price');
+      if(!container || !totalEl) return;
+      
+      if(cartItems.length === 0){
+        container.innerHTML = '<div class="cart-empty" id="cart-empty-msg"><i class="fa-solid fa-cart-arrow-down"></i><span>Your cart is empty.</span></div>';
+        totalEl.textContent = '0';
+        return;
+      }
+      
+      let html = '';
+      let total = 0;
+      cartItems.forEach((item, i) => {
+        total += item.price * item.qty;
+        let imgTag = item.img ? `<img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'">` : '<i class="fa-solid fa-image" style="color:rgba(255,255,255,0.1);font-size:24px;"></i>';
+        html += `
+          <div class="cart-item">
+            <div class="ci-img">${imgTag}</div>
+            <div class="ci-details">
+              <div class="ci-name">${item.name}</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Qty: ${item.qty}</div>
+              <div class="ci-price">PKR ${(item.price * item.qty).toLocaleString()}</div>
+            </div>
+            <button class="ci-remove" onclick="removeCartItem(${i})" title="Remove"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      totalEl.textContent = total.toLocaleString();
+    }
+
+    /* ── TOAST ── */
+    function showToast(title, msg, type='success'){
+      const icon = type === 'success' ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-circle-info"></i>';
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.innerHTML = `<div class="toast-icon ${type}">${icon}</div><div><div class="toast-title">${title}</div><div class="toast-msg">${msg}</div></div>`;
+      document.getElementById('toast-container').appendChild(t);
+      requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ t.classList.add('show'); }); });
+      setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>t.remove(),400); }, 3000);
+    }
+
+    /* ── ADD TO CART ── */
+    function addToCart(name, price, e){
+      if(e){ e.preventDefault(); e.stopPropagation(); }
+      const btn = e?.target?.closest('.add-btn') || e?.target?.closest('.modal-add-btn');
+      if(btn){
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+        btn.style.background = '#16a34a';
+        btn.style.boxShadow = '0 4px 16px rgba(22,163,74,0.35)';
+        setTimeout(()=>{ btn.innerHTML = orig; btn.style.background=''; btn.style.boxShadow=''; }, 1600);
+      }
+      let img = ''; for(let key in products){ if(products[key].name === name) img = products[key].img; } let existing = cartItems.find(i => i.name === name); if(existing){ existing.qty++; } else { cartItems.push({name, price, qty:1, img}); } cartCount++;
+      updateCartBadge();
+      showToast('Added to Cart', `${name} — PKR ${price.toLocaleString()}`);
+    }
+
+    /* ── WISHLIST ── */
+    function toggleWish(btn, e){
+      e.preventDefault(); e.stopPropagation();
+      const icon = btn.querySelector('i');
+      const isWished = icon.classList.contains('fa-solid');
+      icon.classList.toggle('fa-solid', !isWished);
+      icon.classList.toggle('fa-regular', isWished);
+      btn.classList.toggle('wished', !isWished);
+      if(!isWished) showToast('Saved to Wishlist','Item added to your wishlist.','info');
+    }
+
+    /* ── COMPARE ── */
+    function toggleCompare(label, e, name){
+      e.stopPropagation();
+      const cb = label.querySelector('input');
+      cb.checked = !cb.checked;
+      label.classList.toggle('checked', cb.checked);
+      if(cb.checked){
+        if(compareList.length >= 3){ cb.checked=false; label.classList.remove('checked'); showToast('Compare Limit','You can compare up to 3 products at once.','info'); return; }
+        compareList.push(name);
+      } else {
+        compareList = compareList.filter(n=>n!==name);
+      }
+      renderCompareBar();
+    }
+
+    function renderCompareBar(){
+      const bar = document.getElementById('compare-bar');
+      const items = document.getElementById('compare-items');
+      if(compareList.length === 0){ bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      items.innerHTML = compareList.map(n=>`<div class="compare-chip">${n} <button onclick="removeCompare('${n}')"><i class="fa-solid fa-xmark"></i></button></div>`).join('');
+      document.getElementById('compare-now-btn').disabled = compareList.length < 2;
+    }
+
+    function removeCompare(name){
+      compareList = compareList.filter(n=>n!==name);
+      document.querySelectorAll('.compare-check').forEach(label=>{
+        const span = label.querySelector('span');
+        if(span && span.textContent==='Compare'){
+          const card = label.closest('.product-card');
+          if(card){
+            const cardName = card.dataset.name;
+            if(cardName===name){
+              label.querySelector('input').checked = false;
+              label.classList.remove('checked');
+            }
+          }
+        }
+      });
+      renderCompareBar();
+    }
+
+    function clearCompare(){
+      compareList = [];
+      document.querySelectorAll('.compare-check').forEach(l=>{ l.querySelector('input').checked=false; l.classList.remove('checked'); });
+      renderCompareBar();
+    }
+
+    function openCompare(){
+      showToast('Compare Mode','Opening comparison view for '+compareList.length+' products.','info');
+    }
+
+    /* ── QUICK VIEW ── */
+    function openQuickView(id, e){
+      if(e){ e.preventDefault(); e.stopPropagation(); }
+      const p = products[id];
+      if(!p) return;
+      const badgeClass = p.badgeClass||'';
+      document.getElementById('modal-content').innerHTML = `
+        <div class="modal-img-wrap">
+          <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">
+        </div>
+        <div class="modal-info">
+          <div class="modal-cat">${p.cat}</div>
+          <div class="modal-title">${p.name}</div>
+          <div class="modal-rating">
+            <span style="color:var(--yellow);font-size:16px;">${p.stars}</span>
+            <span style="font-size:13px;color:var(--text-muted);">(${p.reviews} reviews)</span>
+          </div>
+          <div class="modal-price">
+            <span class="currency">PKR</span>${p.price.toLocaleString()}
+            ${p.originalPrice ? `<span class="old-price">PKR ${p.originalPrice.toLocaleString()}</span>` : ''}
+          </div>
+          <div class="modal-desc">${p.desc}</div>
+          <div class="modal-qty">
+            <span class="modal-qty-label">Qty</span>
+            <div class="qty-ctrl">
+              <button onclick="this.nextElementSibling.value=Math.max(1,+this.nextElementSibling.value-1)">−</button>
+              <input type="number" value="1" min="1" max="99">
+              <button onclick="this.previousElementSibling.value=Math.min(99,+this.previousElementSibling.value+1)">+</button>
+            </div>
+            <div class="stock-row" style="margin:0;"><div class="stock-dot ${p.stockClass}"></div><span class="stock-text">${p.stock}</span></div>
+          </div>
+          <div class="modal-actions">
+            <button class="modal-add-btn" onclick="addToCart('${p.name}',${p.price},null)"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+            <button class="modal-wish-btn"><i class="fa-regular fa-heart"></i></button>
+          </div>
+          <div class="modal-tags">${p.tags.map(t=>`<span class="modal-tag">${t}</span>`).join('')}</div>
+        </div>
+      `;
+      document.getElementById('modal-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeQuickView(){
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeModal(e){
+      if(e.target === document.getElementById('modal-overlay')) closeQuickView();
+    }
+
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeQuickView(); });
+
+    /* ── VIEW TOGGLE ── */
+    function setGridView(){
+      document.getElementById('products-grid').classList.remove('list-view');
+      document.getElementById('grid-view-btn').classList.add('active');
+      document.getElementById('list-view-btn').classList.remove('active');
+    }
+    function setListView(){
+      document.getElementById('products-grid').classList.add('list-view');
+      document.getElementById('list-view-btn').classList.add('active');
+      document.getElementById('grid-view-btn').classList.remove('active');
+    }
+
+    /* ── PRICE FILTER ── */
+    function applyPriceFilter(){
+      const min = +document.getElementById('price-min').value||0;
+      const max = +document.getElementById('price-max').value||Infinity;
+      document.querySelectorAll('.product-card').forEach(card=>{
+        const p = +card.dataset.price;
+        card.style.display = (p >= min && p <= max) ? '' : 'none';
+      });
+      showToast('Filter Applied',`Showing items between PKR ${min.toLocaleString()} – PKR ${(max===Infinity?'∞':max.toLocaleString())}`, 'info');
+    }
+
+    /* ── COUNTDOWN TIMER ── */
+    (function(){
+      let sec = 2*3600 + 47*60 + 18;
+      const el = document.querySelector('.fb-label');
+      if(!el) return;
+      setInterval(()=>{
+        if(sec <= 0) return;
+        sec--;
+        const h = String(Math.floor(sec/3600)).padStart(2,'0');
+        const m = String(Math.floor((sec%3600)/60)).padStart(2,'0');
+        const s = String(sec%60).padStart(2,'0');
+        el.innerHTML = `<i class="fa-solid fa-bolt"></i> &nbsp;Flash Sale — Ends in ${h}:${m}:${s}`;
+      }, 1000);
+    })();
+
+    /* ── PAGINATION ── */
+    document.querySelectorAll('.page-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.querySelector('i')) return;
+        document.querySelectorAll('.page-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    updateCartBadge();
+  </script>
+</body>
+</html>
